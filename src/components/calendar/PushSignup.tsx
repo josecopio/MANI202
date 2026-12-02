@@ -94,18 +94,8 @@ export function PushSignup({ publicKey, housesKey, demo = false }: { publicKey: 
     }
   };
 
-  const note =
-    status === "on"
-      ? t.access.pushOn
-      : status === "denied"
-        ? t.access.pushDenied
-        : status === "unsupported"
-          ? t.access.pushUnsupported
-          : status === "unavailable"
-            ? t.access.pushUnavailable
-            : status === "error"
-              ? t.access.pushError
-              : "";
+  // Notifications are not live yet: no warning when they are blocked or unavailable, only the confirmation.
+  const note = status === "on" ? t.access.pushOn : "";
 
   return (
     <section aria-labelledby="push-title" className="flex flex-col gap-5 rounded-[32px] panel p-6 sm:p-8">
@@ -115,7 +105,7 @@ export function PushSignup({ publicKey, housesKey, demo = false }: { publicKey: 
         </span>
         <div>
           <h2 id="push-title" className="text-xl font-semibold">{t.access.pushTitle}</h2>
-                  </div>
+        </div>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-3">
         {status === "on" ? (

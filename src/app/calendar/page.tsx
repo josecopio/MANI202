@@ -75,9 +75,8 @@ export default async function CalendarPage() {
 
       {/* What is shown + edit */}
       <div className="flex flex-wrap items-center gap-3 md:mt-8">
-        <div className="min-w-0 flex-1 basis-60">
-          <h2 className="text-xl font-semibold sm:text-2xl">{t.access.weekLabel}</h2>
-          <p className="mt-1 text-muted">{countLabel}</p>
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
+          <h2 className="text-2xl font-semibold">{countLabel}</h2>
         </div>
         <EditPanel houses={houses} prefs={prefs} />
       </div>
@@ -146,34 +145,41 @@ export default async function CalendarPage() {
     const closed = e.spaceImpact === "CLOSED";
     return (
       <li>
+        {/* Single column (phones): compact card, two to three lines. Seven columns (@4xl): stacked details. */}
         <Link
           href={`/events/${e.eventId}`}
           className={cn(
-            "block break-words rounded-2xl border-l-4 p-2.5 text-ink no-underline transition-colors hover:brightness-[0.98]",
+            "block break-words rounded-2xl border-l-4 px-3 py-2 text-ink no-underline transition-colors hover:brightness-[0.98] @4xl:p-2.5",
             closed ? "border-danger bg-danger-soft" : "border-[#d9a400] bg-warn-soft",
           )}
         >
-          <span className={cn("inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide", closed ? "text-danger" : "text-warn")}>
-            {closed ? <DoorClosed size={13} aria-hidden="true" /> : <TriangleAlert size={13} aria-hidden="true" />}
-            {closed ? t.access.closed : t.access.limited}
-          </span>
-          <span className="mt-1 block text-sm font-semibold tabular-nums">
-            {formatTime(e.startAt, locale)}–{formatTime(e.endAt, locale)}
-          </span>
-          {e.houseName && (
-            <span className="mt-1 flex items-start gap-1.5 text-sm font-medium leading-snug">
-              <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
-              {e.houseName}
+          <span className="flex items-center justify-between gap-2 @4xl:block">
+            <span className={cn("inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide", closed ? "text-danger" : "text-warn")}>
+              {closed ? <DoorClosed size={13} aria-hidden="true" /> : <TriangleAlert size={13} aria-hidden="true" />}
+              {closed ? t.access.closed : t.access.limited}
             </span>
-          )}
-          <span className="block text-sm leading-snug text-muted">{e.space}</span>
+            <span className="text-sm font-semibold tabular-nums @4xl:mt-1 @4xl:block">
+              {formatTime(e.startAt, locale)}–{formatTime(e.endAt, locale)}
+            </span>
+          </span>
+          <span className="mt-0.5 flex items-center gap-2 @4xl:mt-1 @4xl:block">
+            <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm leading-snug @4xl:items-start">
+              <span className="size-2 shrink-0 rounded-full @4xl:mt-1.5" style={{ backgroundColor: color }} aria-hidden="true" />
+              <span className="min-w-0 truncate @4xl:whitespace-normal">
+                {e.houseName && <span className="font-medium">{e.houseName}</span>}
+                <span className="text-muted @4xl:hidden">{e.houseName ? " · " : ""}{e.space}</span>
+              </span>
+            </span>
+            <ArrowRight size={16} className={cn("shrink-0 @4xl:hidden", closed ? "text-danger" : "text-warn")} aria-hidden="true" />
+          </span>
+          <span className="hidden text-sm leading-snug text-muted @4xl:block">{e.space}</span>
           {e.accessPass && (
-            <span className="mt-1.5 flex w-fit max-w-full items-start gap-1 rounded-xl bg-danger px-2 py-0.5 text-xs font-semibold leading-snug text-white">
+            <span className="mt-1 flex w-fit max-w-full items-start gap-1 rounded-xl bg-danger px-2 py-0.5 text-xs font-semibold leading-snug text-white @4xl:mt-1.5">
               <Ticket size={12} className="mt-[3px] shrink-0" aria-hidden="true" />
               {t.access.passRequired}
             </span>
           )}
-          <span className="mt-1.5 flex items-end justify-between gap-2">
+          <span className="mt-1.5 hidden items-end justify-between gap-2 @4xl:flex">
             <span className="text-xs leading-snug text-muted">{fmt(t.access.bookedBy, { org: e.organiserName })}</span>
             <ArrowRight size={16} className={cn("shrink-0", closed ? "text-danger" : "text-warn")} aria-hidden="true" />
           </span>
